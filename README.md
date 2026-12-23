@@ -35,3 +35,7 @@ All commands are run from this folder. The programs name the shadows x1, x2, x3 
 | The results for lattice cycles in Lean | see `lean/README.md` | Theorem 1.1, Corollary 1.2, Theorem 1.3 and Corollary 5.2 for finite triples, Lemma 5.1 (numbers of branch points), Theorem 5.3 and Corollary 6.3 with Table 2, for lattice cycles and their shadow graphs. The six cycles, Table 1 with facts (i) and (ii), equation (1) for every finite tree, the linear algebra of Corollary 3.2. | exit status 0; `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound` | about 10 min in all, 4.5 GB of memory |
 
 `ub16_check.py` first runs ten self-tests showing that its checks reject bad input (damaged strings, self-crossing polygons, shadows containing a cycle) and classify known examples correctly. The searches are not needed for any proof in the paper.
+
+## License
+
+The programs and the Lean files are under the MIT license (`LICENSE`). The paper is not covered by it.
