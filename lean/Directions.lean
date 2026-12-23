@@ -11,7 +11,7 @@
   along `v` onto `H` is `projAlong φ c v`.
 
   Only this linear algebra is formalized; the topological part of Corollary 3.2 (homeomorphisms
-  preserve arcs, cycles, dendrites and leaves, and Theorem 1.1 itself) is not.
+  preserve arcs, cycles, dendrites and leaves, and Theorem 1.1 for arbitrary cycles) is not.
 -/
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic

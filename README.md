@@ -1,6 +1,6 @@
 # Supplementary material for "Leaves and branch points in the shadows of a cycle"
 
-This repository contains the paper by Balazs Pejo and Viktoria Foldvari and its supplementary material: a program that checks the six lattice cycles of the paper (N1, N2, E333, Simms' cycle, P234, P244) and Table 1 and tests the construction of Lemma 5.1 on examples, the search program that found N1 and N2, and three Lean 4 files with kernel-checked versions of the finite statements. Statement numbers are those of `ub16.pdf`.
+This repository contains the paper by Balazs Pejo and Viktoria Foldvari and its supplementary material: a program that checks the six lattice cycles of the paper (N1, N2, E333, Simms' cycle, P234, P244) and Table 1 and tests the construction of Lemma 5.1 on examples, the search program that found N1 and N2, and Lean 4 files that prove the results of the paper for lattice cycles and check its examples. Statement numbers are those of `ub16.pdf`.
 
 ## Contents
 
@@ -11,7 +11,7 @@ This repository contains the paper by Balazs Pejo and Viktoria Foldvari and its 
 | `ub16_check.py` | Checks the six cycles, Table 1 and examples of the construction of Lemma 5.1, in exact arithmetic. |
 | `programs/cpsat_search.py` | The CP-SAT model of Section 4.2: a single lattice cycle in a box whose yz- and xz-shadows are paths and whose xy-shadow is a tree of bounded weight. |
 | `programs/verify.py` | Re-checks a cycle printed by the search with the exact tests of `ub16_check.py`. |
-| `lean/` | Lean 4 files and `README.md` with the theorems (all but seven auxiliary lemmas), what they state, and what is not formalized. |
+| `lean/` | Lean 4 files and `README.md` with the main theorems, what they state, and what is not formalized. |
 
 ## Requirements
 
@@ -32,6 +32,6 @@ All commands are run from this folder. The programs name the shadows x1, x2, x3 
 | Figures 3, 4, 5 and 7 | `python ub16_check.py --tikz` | Prints the shadow edges of N1, N2, E333, P234 and P244 as TikZ commands. | fifteen blocks of `\draw` commands | a few seconds |
 | S1. Section 4.2: the search in [0,4]x[0,4]x[0,3] that found N1 | `python programs/cpsat_search.py --box 4,4,3 --bound brstar2 --time-limit 1150`, then `python programs/verify.py --box 4,4,3 --cycle "x1=path x2=path x3=[3,3] leaves=2,2,4 steps=54 example=(0,0,1) YzXXYxxZYzYZZyZyXYXzXZXzYzzyxZxxyXXzyXZyZZYxzYxyZxxyzz"` | Finds a lattice cycle with two path shadows whose third shadow is a tree with at most four leaves; `verify.py` checks that N1 is a solution of the same model. | `solver status FEASIBLE` and one cycle; which cycle is found differs from run to run; `VERIFY 1 cycles checked: all checks passed` | 912 s |
 | S2. Section 4.2: the same in [0,3]x[0,3]x[0,4], which found N2 | `python programs/cpsat_search.py --box 3,3,4 --bound brstar2 --time-limit 1150`, then `python programs/verify.py --box 3,3,4 --cycle "x1=path x2=path x3=[4] leaves=2,2,4 steps=46 example=(0,0,0) XZXZxxZYXZYXyzXyzzzYxYXZYZyZxYZxzxyzYXXzyxzyxy"` | As S1, with N2. | As S1 | 760 s |
-| Finite statements in Lean | see `lean/README.md` | The six cycles, Table 1 with facts (i) and (ii), equation (1) for every finite tree, the linear algebra of Corollary 3.2. | exit status 0; `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound` | about 5 min in all, 4.5 GB of memory |
+| The results for lattice cycles in Lean | see `lean/README.md` | Theorem 1.1, Corollary 1.2, Theorem 1.3 and Corollary 5.2 for finite triples, Lemma 5.1 (numbers of branch points), Theorem 5.3 and Corollary 6.3 with Table 2, for lattice cycles and their shadow graphs. The six cycles, Table 1 with facts (i) and (ii), equation (1) for every finite tree, the linear algebra of Corollary 3.2. | exit status 0; `#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound` | about 10 min in all, 4.5 GB of memory |
 
 `ub16_check.py` first runs ten self-tests showing that its checks reject bad input (damaged strings, self-crossing polygons, shadows containing a cycle) and classify known examples correctly. The searches are not needed for any proof in the paper.
