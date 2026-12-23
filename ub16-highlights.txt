@@ -1,0 +1,5 @@
+- Three cycle-free shadows of a cycle can have just one branch point in total
+- If one of them is a path, another has at least four leaves
+- All triples of leaf counts are classified, with exactly three exceptions
+- All triples of branch point counts occur, except three paths
+- On the lattice, the degrees of the branch points can be prescribed in each shadow

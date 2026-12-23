@@ -1,0 +1,6 @@
+S1. Section 4.2: CP-SAT model, box [0,4]x[0,4]x[0,3]; x1- and x2-shadows paths, x3-shadow a tree with br* <= 2.
+
+$ python programs/cpsat_search.py --box 4,4,3 --bound brstar2 --time-limit 1150
+# wall time 912 s, peak memory 185 MB, 2 threads, exit status 0
+x1=path x2=path x3=[4] leaves=2,2,4 steps=52 example=(0,0,0) ZZXZXYzYXyZXyzzzYxYXZYzYZZyZyxYzxZxzxYzzyXXZXyxzyyxx
+RESULT cpsat box=[0,4]x[0,4]x[0,3] bound=brstar2 maxlen=none: solver status FEASIBLE (a cycle was found) after 909.9 s
