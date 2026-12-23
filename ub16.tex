@@ -1,0 +1,1041 @@
+\documentclass[preprint,12pt,numafflabel]{elsarticle}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dirs}[1]{\texttt{#1}}
+\newcommand{\br}{\mathrm{br}}
+
+% drawing helpers for the shadows
+\newcommand{\gridpts}[2]{\foreach \i in {0,...,#1} {\foreach \j in {0,...,#2} {\fill[black!70] (\i,\j) circle (1.9pt);}}}
+\newcommand{\bp}[1]{\fill (#1) circle (4pt);}
+\newcommand{\lf}[1]{\draw[fill=white] (#1) circle (3.2pt);}
+
+
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Leaves and branch points in the shadows of a cycle}
+\author[bme]{Bal\'azs Pej\'o}
+\ead{pejo@crysys.hu}
+
+\author[elte]{Vikt\'oria F\"oldv\'ari}
+\ead{foldvari.viktoria@ttk.elte.hu}
+
+\affiliation[bme]{
+	organization={CrySyS Lab, Budapest University of Technology and Economics},
+	city={Budapest},
+	country={Hungary}
+}
+
+\affiliation[elte]{
+	organization={ELTE, E\"otv\"os Lor\'and University},
+	city={Budapest},
+	country={Hungary}
+}
+
+\begin{abstract}
+		A cycle is a simple closed curve in $\R^3$. Its shadows	are its orthogonal projections onto the three coordinate planes. In 2015, Bose, De Carufel, Dobbins, Kim and Viglietta proved that the three shadows of a cycle cannot all be paths. They asked how few branch points the three	shadows can have in total if all three are cycle-free.
+		They conjectured that each shadow must have at least two.
+		An example due to Simms has only four in total.
+		
+		We show that the minimum is in fact one. We construct a lattice cycle for which two shadows are paths and the third is a tree with a single branch point of degree four.
+		
+		More generally, we give a complete classification of the possible triples of branch point counts and, separately,
+		of the possible triples of leaf counts for cycles with three cycle-free shadows.
+		For branch points, every triple with entries in
+		$\{0,1,2,\ldots\}\cup\{\infty\}$ occurs except $(0,0,0)$.
+		For leaves, there are exactly three exceptions. We prove that if one shadow is a path, at least one of the other two has four or more leaves. This is the only restriction:
+		up to permutation, every triple with entries in
+		$\{2,3,\ldots\}\cup\{\infty\}$ occurs except
+		$(2,2,2)$, $(2,2,3)$ and $(2,3,3)$.
+		
+		Every admissible triple in either classification with finite entries is attained by a lattice cycle. For lattice	cycles, we can even prescribe the numbers of branch points of degrees three and four in each shadow, subject only to	the above restriction on the leaf counts.
+\end{abstract}
+
+\begin{keyword}
+shadow \sep orthogonal projection \sep simple closed curve \sep dendrite \sep tree \sep branch point \sep lattice cycle
+\MSC[2020] 52C99 \sep 05C05 \sep 05C10 \sep 54F50
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+
+A cycle, that is, a simple closed curve, in $\R^3$ has three shadows, its orthogonal projections onto the coordinate planes.
+A \emph{path} (or \emph{arc}) is a set homeomorphic to the closed interval $[0,1]$.
+The points corresponding to $0$ and $1$ are its \emph{ends}, and the rest of the arc is its \emph{interior}.
+
+Bose, De Carufel, Dobbins, Kim and Viglietta~\cite{BDDKV} proved that the three shadows cannot all be paths.\footnote{Throughout the paper we use the numbering of the proceedings version of~\cite{BDDKV}.}
+A circle in a coordinate plane has two path shadows, but its third shadow is the circle itself~\cite{DKMR}.
+
+A set is \emph{cycle-free} if it contains no cycle. We ask how simple the three shadows can be if all of them are cycle-free. We give a sharp bound when one shadow is a path, and determine all possible triples of numbers of leaves.
+
+We name each shadow after the two coordinates we keep. For example, the \emph{$xy$-shadow} of a set $S\subseteq\R^3$ is its projection $\pi_{xy}(S)$ onto the $xy$-plane, where $\pi_{xy}(x,y,z)=(x,y)$. We use $\pi_{xz}$ and $\pi_{yz}$ similarly. A shadow is a set, so a segment traced several times counts only once.
+
+Think first of a polygonal cycle. Each of its cycle-free shadows is a finite tree. To find the \emph{degree} of a point $p$ of this tree, draw a sufficiently small circle centred at $p$ and count the points where it meets the tree (Figure~\ref{fig:degree}). We call a point of degree one a \emph{leaf} and a point of degree at least three a \emph{branch point}. A path has two leaves and no branch points, however often it bends.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,
+  every node/.style={font=\small}]
+\foreach \offset/\angles/\degree in {0/{24}/1,4/{24,156}/2,8/{24,156,270}/3}{
+  \begin{scope}[xshift=\offset cm]
+    \draw[black!65,dashed,line width=.7pt] (0,0) circle (.78cm);
+    \foreach \angle in \angles {
+      \draw[line width=1.15pt] (0,0)--(\angle:1.28);
+      \fill[teal!70!black] (\angle:.78) ++(-2.3pt,-2.3pt)
+        rectangle ++(4.6pt,4.6pt);
+    }
+    \fill (0,0) circle (1.65pt) node[above=1.4pt] {$p$};
+    \node at (0,-1.62) {degree $\degree$};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{A leaf, a bend and a branch point. The squares mark the intersections.}
+\label{fig:degree}
+\end{figure}
+
+Our main theorem applies to arbitrary cycles. In Section~\ref{sec:def} we explain how to define degree in this generality.
+
+The question goes back to a puzzle. Oskar's maze is a hollow cube crossed by three mutually orthogonal rods joined at their centres. Each rod slides in slits cut into a pair of opposite faces. Moving the common point of the rods thus means solving three mazes at once, one for each of its projections. A closed loop of slits would cut a piece out of a face of the cube. Lenstra asked whether the common point could nevertheless trace a simple closed curve. In our terms, he asked whether all three shadows of a cycle could be trees. Rickard found such a cycle~\cite{BDDKV}.
+
+At the open-problem session of CCCG~2007, Bose asked whether a simple closed polygon in $\R^3$ could project to an open polygonal chain in each of three orthogonal directions. According to~\cite{DO}, Jack Snoeyink had posed the question at an earlier CCCG, attributing it to Claire Kenyon. The negative answer of Bose et al.~\cite[Theorem~5]{BDDKV} holds for arbitrary cycles. Dobbins, Kim, Montejano and Rold\'an-Pensado~\cite{DKMR} later proved that a cycle in $\R^d$ has at most two path shadows along linearly independent directions.
+
+Each shadow of Rickard's cycle has two branch points, giving six in all. In their concluding remarks, Bose et al.~\cite[Section~5]{BDDKV} asked how small this total can be if all three shadows are cycle-free. They conjectured that \emph{each} shadow must have at least two branch points~\cite[Conjecture~1]{BDDKV}.
+
+A cycle found by Dan Simms~\cite{Goucher,Tatham} already disproves this conjecture. Two of its shadows have one branch point each and the third has two (Observation~\ref{prop:simms}). We show that the minimum total is in fact \emph{one} (Corollary~\ref{cor:min}). In our example, two shadows are paths and the third is a tree with a single branch point of degree four.
+
+Could the third shadow be simpler, a Y-shaped tree instead? Such a tree would still have just one branch point, but only three leaves instead of four. This leads us to consider a more general problem. Among all cycles for which two shadows are paths and the third is a tree, we would like to know how few leaves this tree can have. Simon Tatham's web page~\cite{Tatham3} shows four such cycles on the integer lattice. In all four examples the third shadow has six leaves.
+
+We show that four leaves are necessary and sufficient. The lower bound follows from a more general statement in which only one shadow is required to be a path.
+
+\begin{theorem}\label{thm:main}
+Let $\gamma$ be a cycle in $\R^3$ whose three shadows are cycle-free. If one shadow is a path, at least one of the other two has four or more leaves.
+\end{theorem}
+
+Thus a path and two three-leaf trees cannot occur together. The bound is sharp whether one or two shadows are paths. If exactly one shadow is a path, the other two can have three and four leaves (Proposition~\ref{prop:p234}). If two shadows are paths, the third can have just four leaves (Proposition~\ref{prop:new}).
+
+\begin{corollary}\label{cor:two}
+If two shadows of a cycle in $\R^3$ are paths and the third is cycle-free, then the third shadow has at least four leaves.
+\end{corollary}
+
+This also gives \cite[Theorem~5]{BDDKV}, since a third path would have only two leaves. We can permute the coordinates freely. Both results extend to projections along any three linearly independent directions, but fail for coplanar directions (Corollary~\ref{cor:dir}).
+
+For a cycle with three cycle-free shadows, we call the three leaf counts, arranged in non-decreasing order, its \emph{leaf triple}. We use $\infty$ for all infinite counts and degrees. The two examples above have leaf triples $(2,3,4)$ and $(2,2,4)$, respectively.
+
+Next we examine which other triples can occur.
+It turns out that all but three are possible, the exceptions being $(2,2,2)$, $(2,2,3)$ and $(2,3,3)$.
+
+\begin{theorem}\label{thm:triples}
+Let $a\le b\le c$ be elements of $\{2,3,\dots\}\cup\{\infty\}$. Then $(a,b,c)$ is a leaf triple if and only if
+\[
+  (a,b,c)=(3,3,3) \qquad\text{or}\qquad c\ge4.
+\]
+Every such triple with finite entries is attained by a lattice cycle.
+\end{theorem}
+
+We first use Theorem~\ref{thm:main} to rule out the three triples listed above. In Section~\ref{sec:triples}, we construct a cycle for each remaining triple.
+
+\begin{proof}[Proof of the ``only if'' direction]
+Let $(a,b,c)$ be a leaf triple. If $a=2$, at least one shadow has just two leaves and is therefore a path by Lemma~\ref{lem:dendrite}(vi). Theorem~\ref{thm:main} then gives $c\ge4$.
+
+If $a\ge3$, all three shadows have at least three leaves, so the only possibility with $c<4$ is $(3,3,3)$.
+\end{proof}
+
+It follows that the three shadows have at least eight leaves in total, with equality precisely for the leaf triple $(2,2,4)$.
+
+\emph{Proof strategy for Theorem~\ref{thm:main}.}
+Let $\gamma$ be a cycle with three cycle-free shadows, one of which is a path. By permuting the coordinates we may assume that this path is the $yz$-shadow.
+
+We call the $y$-coordinate the height. Following Bose et al.~\cite{BDDKV}, we call an arc in a set $X$ a \emph{$y$-strand} of $X$ if it joins the lowest and highest $y$-levels of $X$ and meets them only at its ends. We define $z$-strands similarly.
+
+Both $y$ and $z$ vary on $\gamma$, as we check in Section~\ref{sec:proof}. By \cite[Lemma~4]{BDDKV}, the path $\pi_{yz}(\gamma)$ has a unique strand in at least one of these two directions. By symmetry, we may take this direction to be $y$.
+
+Consider two $y$-strands of $\gamma$ with disjoint interiors. Start both at their lowest points, or both at their highest points. Their projections onto the $yz$-plane trace the same arc, possibly going back and forth along it. Fix an intermediate height. On each strand, mark the first point we reach at this height.
+
+Both projections start at the same end of the arc. Neither can get past the first point of the arc at the chosen height without visiting it. The two marked points therefore have the same $y$- and $z$-coordinates. Since they lie in the disjoint interiors of the strands, they must differ in $x$. In particular, they have different images in the $xy$-plane.
+
+We will show that if the $xy$-shadow has at most three leaves, we can choose the two strands and the intermediate height so that the marked points also have the same image in the $xy$-plane, a contradiction. Here it helps to be free to start both strands at the top or both at the bottom.
+
+\emph{Realizing the triples.}
+For the converse in Theorem~\ref{thm:triples}, we use two of the lattice cycles described in Section~\ref{sec:ex}. The cycle $E_{333}$ realizes $(3,3,3)$. For every triple $(a,b,c)$ with $c\ge4$, we start with a lattice cycle $N_2$ whose $yz$-, $xz$- and $xy$-shadows have $2$, $2$ and $4$ leaves, respectively.
+
+The key observation is that we can add a leaf to any one of these shadows without changing the number of leaves in the other two. For instance, adding a leaf to the $xz$-shadow changes the leaf triple from $(2,2,4)$ to $(2,3,4)$. The idea is to change three parallel steps together. In the chosen shadow a short segment appears, attached at an interior point of an edge. In each of the other two shadows an edge is replaced by a single arc with the same ends. We can repeat this construction independently in all three directions.
+
+\emph{Branch points.}
+We can also prescribe the number of branch points in each shadow separately. We list these counts in the fixed order $yz,xz,xy$, without sorting them. Every ordered triple with entries in $\{0,1,2,\ldots\}\cup\{\infty\}$ except $(0,0,0)$ occurs (Corollary~\ref{cor:counts}). For lattice cycles, we can even prescribe the numbers of
+branch points of degrees three and four in each shadow,
+subject only to the condition on the leaf triple
+(Theorem~\ref{thm:degrees}).
+
+The cycle $N_2$ also gives a counterexample to a separate assertion of Bose et al.~\cite[Theorem~9]{BDDKV}. They state without proof that if all three shadows are cycle-free and one is a path, then one of the other two has at least two branch points. The three shadows of $N_2$ have just one branch point between them, of degree four. If we count each branch point of degree~$k$ with weight $k-2$, the resulting statement is exactly Theorem~\ref{thm:main}.
+
+Section~\ref{sec:def} contains the definitions and two topological lemmas, with proofs in \ref{app:top}. After proving the lower bound in Section~\ref{sec:proof}, we give three lattice cycles in Section~\ref{sec:ex} and use them in Section~\ref{sec:real} to prove the classification results. We return to the questions of Bose et al.\ in Section~\ref{sec:bddkv}.
+
+\section{Definitions}\label{sec:def}
+
+For distinct points $p,q$ on an arc, we write $[p,q]$ for the subarc joining them and $(p,q)$ for its interior. We put $[p,p]=\{p\}$.
+
+In any metric space, a \emph{cycle} is a subset homeomorphic to a circle. A cycle in $\R^3$ is \emph{polygonal} if it is a union of finitely many line segments.
+
+Let $v_0,\dots,v_{n-1}$ be $n\ge4$ distinct points of $\Z^3$ and put $v_n=v_0$. Suppose that $v_i$ and $v_{i+1}$ are one unit apart for every $0\le i<n$. The union of the segments $v_iv_{i+1}$ is a \emph{lattice cycle}. The points $v_i$ are its \emph{vertices} and the $n$ segments its \emph{steps}.
+
+Each step is parallel to a coordinate axis. Two distinct unit grid segments can meet only at a common end, and here only consecutive steps share an end (indices modulo $n$). Thus the union is indeed a cycle.
+
+\emph{Dendrites.}
+For arbitrary cycles we need a generalization of a tree that allows infinitely many branches to accumulate at a point.
+
+A \emph{dendrite} is a nonempty compact connected metric space that is locally connected and contains no cycle~\cite{Whyburn,Nadler}. We call it \emph{nondegenerate} if it has more than one point.
+Every finite tree is a dendrite. As we shall see in Lemma~\ref{lem:dendrite}(i), so is every cycle-free shadow of a cycle.
+
+\emph{Degree.}
+Look again at Figure~\ref{fig:degree}. Removing $p$ leaves one, two or three connected components, respectively. Each contains exactly one of the marked points. Counting components works for arbitrary dendrites as well.
+
+For a point $p$ of a dendrite $X$, we define its \emph{degree} $\deg_X(p)$ to be the number of connected components of $X\setminus\{p\}$.
+In particular, if $X$ is nondegenerate, then $p$ is a leaf precisely when $X\setminus\{p\}$ is connected.
+
+\emph{Finite trees.}
+A \emph{finite tree} is a metric space $X$ that admits a subdivision of the following kind. We choose a finite set of points of $X$, called \emph{vertices}, and a finite collection of arcs in $X$, called \emph{edges}, whose union is $X$. Each edge has both ends among the vertices and contains no other vertex. Two edges meet at most in a common end, and the graph formed by the vertices and edges is a tree with at least one edge.
+
+Cutting an edge at an interior point gives another subdivision. The next lemma shows that we can read off the leaves and branch points of $X$ from any subdivision.
+
+\begin{lemma}\label{lem:order}
+Let $X$ be a finite tree with a subdivision. A vertex of degree~$k$ in the graph of the subdivision has degree~$k$ in $X$, and every point of $X$ that is not a vertex has degree~$2$ in $X$.
+\end{lemma}
+
+A tree with $n$ vertices has $n-1$ edges, so its vertex degrees sum to $2(n-1)$. Subtracting two at each vertex gives a total of $-2$. Each leaf contributes $-1$ and each vertex of degree two contributes zero. Hence
+\begin{equation}\label{eq:leaves}
+\#\{\text{leaves of }X\}=2+\sum_{v\ \text{branch point}}\bigl(\deg_X(v)-2\bigr).
+\end{equation}
+In particular, a finite tree has at least two leaves, and it is an arc if and only if it has no branch point. Indeed, if no vertex has degree greater than two, the graph is a path and its edges form an arc, and an arc is a finite tree with one edge, which has no branch point.
+
+We will also use~\eqref{eq:leaves} for nondegenerate dendrites. A sum of nonnegative terms over an infinite set is understood as the supremum of its finite subsums.
+
+\begin{lemma}\label{lem:dendrite}
+\begin{enumerate}
+\item[(i)] A continuous image of a circle in a metric space is compact, connected and locally connected. In particular, every cycle-free shadow of a cycle is a nondegenerate dendrite.
+\item[(ii)] Any two points $p\ne q$ of a dendrite $X$ are joined by exactly one arc $[p,q]$ in $X$, and every connected subset of $X$ containing $p$ and $q$ contains $[p,q]$.
+\item[(iii)] Let $X$ be a nonempty compact connected metric space that is locally connected. Then every component of an open subset of $X$ is open in $X$ and arcwise connected.
+\item[(iv)] Every nonempty compact connected subset $Y$ of a dendrite $X$ is itself a dendrite. For $p\in Y$, the degree $\deg_Y(p)$ is the number of components of $X\setminus\{p\}$ that meet $Y$. Thus $\deg_Y(p)\le\deg_X(p)$, with equality if $Y$ contains a neighbourhood of $p$ in $X$.
+\item[(v)] A nondegenerate dendrite with finitely many leaves is a finite tree.
+\item[(vi)] A nondegenerate dendrite has at least two leaves. If it is not an arc, it has a branch point and at least three leaves. Formula~\eqref{eq:leaves} holds for every nondegenerate dendrite, with both sides equal to $\infty$ if there are infinitely many leaves. A branch point of infinite degree contributes $\infty$.
+\end{enumerate}
+\end{lemma}
+
+We quote part~(iii) and the first assertion of~(vi) from Nadler~\cite[Chapters VIII and~X]{Nadler}. We prove Lemma~\ref{lem:order} and the rest of Lemma~\ref{lem:dendrite} in \ref{app:top}.
+
+This explains why the third shadow in the introduction cannot be a Y-shaped tree. If two shadows are paths and the third is cycle-free with a single branch point, the degree of that point equals the number of leaves of the third shadow by~(vi). By Corollary~\ref{cor:two}, this number is at least four.
+
+Two consequences will be useful in Section~\ref{sec:proof}. By (v) and (vi), a cycle-free shadow with at most three leaves is either a path or a tree with three arms meeting at a single branch point. By (ii), any connected subset of such a tree containing two distinct points also contains the entire arc joining them.
+
+For a cycle-free shadow $X$, write $\br(X)$ for its number of distinct branch points and $\br^*(X)$ for its number of leaves minus two. By Lemma~\ref{lem:dendrite}(vi),
+\[
+ \br^*(X)=\sum_{v\ \text{branch point of }X}\bigl(\deg_X(v)-2\bigr).
+\]
+Thus $\br^*$ counts a branch point of degree~$k$ with weight $k-2$. The two counts agree when all branch points have degree three. A tree with four leaves has total weight two, but it may have either two branch points of degree three or a single branch point of degree four.
+
+\emph{Finite unions of segments.}
+To apply these facts to polygonal shadows, we first describe how to turn a finite union $X$ of points and nondegenerate segments in the plane into a graph. Mark the given points and the ends of the segments. For each pair of segments that meet, mark their point of intersection or, if they overlap in a segment, both ends of the overlap.
+
+Cut every segment at all the marked points on it and keep just one copy of each resulting segment. These segments meet only at common ends. With the marked points as vertices, we obtain a finite plane graph $G$ whose drawing is $X$. Thus $X$ is cycle-free if and only if $G$ has no cycle.
+
+If $X$ is connected, cycle-free and not a point, it is therefore a finite tree. To find the degree of $p\in X$, make $p$ a vertex if necessary and count the incident edges (Lemma~\ref{lem:order}). A sufficiently small circle centred at $p$ meets each of these edges exactly once and misses all other edges. This justifies the rule in Figure~\ref{fig:degree}.
+
+\emph{Shadows of polygonal and lattice cycles.}
+Each shadow of a polygonal cycle is a finite union of segments and points, hence the drawing of a finite plane graph as above. It is connected, as a continuous image of a circle, and is not a point. Thus a cycle-free shadow of a polygonal cycle is a finite tree whose degrees can be counted by directions.
+
+For a lattice cycle we can read off the graph directly. Project the vertices, discard steps that collapse to points, and keep one copy of each undirected edge. This gives the \emph{shadow graph}, with the projected vertices as its vertex set. No further subdivision is needed. Two unit grid segments on the same line are equal, share an end or are disjoint. On perpendicular grid lines they can meet only at a lattice point, which is an end of both.
+
+\section{A path shadow forces four leaves}\label{sec:proof}
+
+The following lemma extends \cite[Lemma~2]{BDDKV} from two paths to a path and a tree with at most three leaves.
+
+\begin{lemma}\label{lem:strands}
+Let $\gamma$ be a cycle in $\R^3$ on which $y$ is nonconstant. Suppose that its $yz$-shadow is a path and its $xy$-shadow is cycle-free with at most three leaves. Then the $yz$-shadow has at least two distinct $y$-strands.
+\end{lemma}
+
+To see how the lemma gives Theorem~\ref{thm:main}, suppose that all three shadows are cycle-free, the $yz$-shadow is a path and the other two shadows have at most three leaves each. Applying the lemma first as stated and then with $y$ and $z$ interchanged would give the path at least two $y$-strands and at least two $z$-strands. Lemma~4 of Bose et al.~\cite{BDDKV} rules this out. We check that both coordinates vary in the proof of the theorem below.
+
+\begin{proof}[Proof of Lemma~\ref{lem:strands}]
+Write $P=\pi_{yz}(\gamma)$ and $T=\pi_{xy}(\gamma)$. Both projections preserve height, so $P$, $T$ and $\gamma$ have the same extreme heights. By Lemma~\ref{lem:dendrite}(v) and~\eqref{eq:leaves}, $T$ is a path or a tree with a single branch point of degree three.
+
+\smallskip
+\noindent\emph{The first visit to a given height.}
+By a walk we mean a continuous map from a closed interval. The projection of a strand is a walk that may backtrack. We need to know where it first reaches a given height.
+
+Consider a walk from $A$ to $B\ne A$ in $P$ or $T$ that visits neither endpoint in between. Its image contains $[A,B]$ by Lemma~\ref{lem:dendrite}(ii). Suppose that $(A,B)$ contains no branch point. Then the only way to leave $(A,B)$ in the tree is through $A$ or $B$, so $(A,B)$ is a component of the tree with these two points removed. The image of the open parameter interval is connected, avoids $A$ and $B$ and meets this component. It must lie entirely in $(A,B)$, so the walk traces exactly $[A,B]$.
+
+Now take $h$ strictly between $y(A)$ and $y(B)$. Let $W$ be the first point at height $h$ along $[A,B]$ from $A$. The walk cannot reach any point of the arc beyond $W$ without passing through $W$. Thus $W$ is also the first point of the walk at height $h$. We need no monotonicity of the height along the arc.
+
+Every $y$-strand of $\gamma$ projects under $\pi_{yz}$ onto a $y$-strand of $P$. Indeed, the projected walk cannot revisit either end in its interior, since the ends are at extreme heights. As $P$ has no branch point, the observation above applies.
+
+Suppose, for a contradiction, that $P$ has at most one $y$-strand. Take any two $y$-strands of $\gamma$ with disjoint interiors. Traverse both from their low ends or both from their high ends. In $P$ they trace the same arc starting at the same end. At each intermediate height their first points therefore have the same image in $P$.
+
+These two points of $\gamma$ are distinct, since they lie in the disjoint interiors of the strands. They agree in $y$ and $z$, so they must differ in $x$. This gives the following restriction.
+\begin{quote}
+\emph{Whenever both strands start at the same extreme height, their first points at any intermediate height must have different images in $T$.}
+\end{quote}
+
+\noindent\emph{Every $y$-strand of $T$ contains a branch point in its interior.}
+Suppose instead that $K=[A,B]$ is a $y$-strand of $T$ with no branch point in $(A,B)$, where $A$ is its low end. We want two walks that trace exactly $K$. Choose $a,b\in\gamma$ with $\pi_{xy}(a)=A$ and $\pi_{xy}(b)=B$. Traverse each of the two arcs of $\gamma$ from $a$ to $b$. On each arc, stop at the first point projecting to $B$ and start at the last point projecting to $A$ before it. These choices are possible since the preimages of $A$ and $B$ on the parameter interval are closed and contain the respective ends.
+
+The two subarcs $\tau_1,\tau_2$ so obtained have disjoint interiors. Each projected walk goes from $A$ to $B$ without visiting either end in between. As $(A,B)$ contains no branch point, our observation gives
+\[
+  \pi_{xy}(\tau_1)=\pi_{xy}(\tau_2)=K.
+\]
+Only $A$ and $B$ are at extreme heights on $K$, so both subarcs are $y$-strands of $\gamma$. At any intermediate height their first points from below both project to the first point of $K$ at that height from $A$. This contradicts the restriction above.
+
+\smallskip
+\noindent\emph{Finding a common arm.}
+We now choose two strands whose ends need only agree in height. Their images in $T$ may have different endpoints. Fix a lowest point $a$ and a highest point $b$ of $\gamma$. On each arc from $a$ to $b$, take the first point at maximum height and the last point at minimum height before it. The resulting subarcs are two $y$-strands $\sigma_1,\sigma_2$ of $\gamma$ with disjoint interiors.
+
+For $i=1,2$ let $K_i$ be the arc in $T$ joining the projections of the ends of $\sigma_i$ onto the $xy$-plane. The projected walk may leave this arc, but its image must contain the whole arc by Lemma~\ref{lem:dendrite}(ii). Thus
+\[
+  K_i\subseteq\pi_{xy}(\sigma_i).
+\]
+Every interior point of $K_i$ is the image of an interior point of $\sigma_i$ and hence lies strictly between the two extreme heights. So $K_i$ is a $y$-strand of $T$. By what we have just proved, each $K_i$ contains a branch point in its interior. There is at most one such point in $T$, so the same point $v$ lies in the interior of both arcs.
+
+Removing $v$ splits $T$ into three components, one along each arm. Each $K_i$ meets two of them, so the two arcs share an arm. Follow that arm from $v$ to the first point $E$ at either extreme height. Both arcs end there, since neither can contain a point at an extreme height in its interior. The arm itself may continue beyond $E$, as in Figure~\ref{fig:arm}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={font=\small}]
+\draw[black!22] (-3.35,0)--(3.35,0) (-3.35,3.8)--(3.35,3.8);
+\draw[black!65,densely dotted,line width=.85pt] (-3.35,1.05) node[left,black] {$h$} --(3.35,1.05);
+\draw[black!50,line width=1.05pt] (-2.85,1.55)--(-1.05,0);
+\draw[black,line width=1.2pt] (0,2.1)--(-1.25,2.8)--(-2.2,3.8) node[left=3pt] {$B_1$};
+\draw[black,dashed,line width=1.2pt] (0,2.1)--(1.45,2.55)--(2.5,3.8) node[right=3pt] {$B_2$};
+\draw[teal!70!black,line width=2.3pt] (-1.05,0)--(-.32,1.05)--(0,2.1);
+\foreach \x/\y in {-2.85/1.55,-2.2/3.8,2.5/3.8}
+  \draw[fill=white,line width=.9pt] (\x,\y) circle (2.65pt);
+\fill (0,2.1) circle (3pt) node[below right=2pt] {$v$};
+\fill[teal!70!black] (-1.13,-.08) rectangle (-.97,.08);
+\node[below=2pt] at (-1.05,0) {$E$};
+\node at (-1.92,2.74) {$K_1$};
+\node at (2.07,2.52) {$K_2$};
+\end{tikzpicture}
+\caption{Two strands $K_1=[E,B_1]$ and $K_2=[E,B_2]$ in $T$ share the thick arc $[E,v]$. Here $E$ is a lowest point of $T$ but is not a leaf. Neither strand uses the grey part of the arm beyond $E$. The dotted line marks an intermediate height $h$.}
+\label{fig:arm}
+\end{figure}
+
+Start both $\sigma_1$ and $\sigma_2$ at the ends projecting to $E$, even if this means starting at the top. They may start at the very same point of $\gamma$. Each reaches a point projecting to $v$ and cannot return to its starting height. Up to the first visit to $v$ in projection, both walks therefore trace exactly $[E,v]$, since $(E,v)$ contains no branch point.
+
+Choose $h$ strictly between $y(E)$ and $y(v)$. Both strands reach this height on these initial subarcs. Their first points at height $h$ have the same image in $T$, contradicting the restriction once more.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Permute the coordinates so that the $yz$-shadow of $\gamma$ is a path. Both $y$ and $z$ vary on $\gamma$. Indeed, if $y$ were constant, $\pi_{xz}$ would map $\gamma$ homeomorphically onto a cycle. The same argument applies to $z$ and $\pi_{xy}$.
+
+By \cite[Lemma~4]{BDDKV}, the $yz$-shadow has a unique strand in at least one of the two coordinate directions. If it has a unique $y$-strand, Lemma~\ref{lem:strands} gives at least four leaves in the $xy$-shadow. If it has a unique $z$-strand, the same lemma with $y$ and $z$ interchanged gives at least four leaves in the $xz$-shadow.
+\end{proof}
+
+Only the directions of projection matter here. Changing the transverse target plane for a given direction changes the image by an affine isomorphism.
+
+\begin{corollary}\label{cor:dir}
+Let $v_1,v_2,v_3$ be nonzero vectors of $\R^3$. For $i=1,2,3$ let $H_i$ be a plane transverse to $v_i$, and let $p_i$ map each point $u$ of $\R^3$ to the point where the line $u+\R v_i$ meets $H_i$. If $v_1,v_2,v_3$ are linearly independent, Theorem~\ref{thm:main} and Corollary~\ref{cor:two} hold for the three projections $p_1,p_2,p_3$. If the vectors lie in a two-dimensional subspace $P$, then every circle $C$ in $P$ has three images $p_1(C)$, $p_2(C)$, $p_3(C)$ that are segments.
+\end{corollary}
+
+\begin{proof}
+If the vectors are linearly independent, choose a linear isomorphism $A$ taking $v_1,v_2,v_3$ to the unit vectors along the $x$-, $y$- and $z$-axes, respectively. Consider the projection along $v_1$. Since $u$ and $p_1(u)$ differ by a multiple of $v_1$, their images under $A$ have the same $y$- and $z$-coordinates. Thus
+\[
+  \pi_{yz}(Au)=\pi_{yz}(A p_1(u)).
+\]
+The restriction of $\pi_{yz}\circ A$ to $H_1$ is an affine isomorphism onto the $yz$-plane, since $H_1$ is transverse to $v_1$. It takes $p_1(\gamma)$ onto the $yz$-shadow of $A(\gamma)$. The same argument identifies $p_2(\gamma)$ and $p_3(\gamma)$ with the $xz$- and $xy$-shadows of $A(\gamma)$, respectively.
+
+These isomorphisms preserve paths, cycles and the number of components left after deleting a point. The result now follows by applying Theorem~\ref{thm:main} and Corollary~\ref{cor:two} to $A(\gamma)$.
+
+If $v_1,v_2,v_3$ lie in $P$, the restriction of $p_i$ to $P$ is an affine map whose linear part has kernel $\R v_i$, so $p_i(P)$ is a line. The set $p_i(C)$ is compact, connected and contained in this line, and it has more than one point, because $C$ is not contained in a line parallel to $v_i$. So it is a segment.
+\end{proof}
+
+\section{Three lattice cycles}\label{sec:ex}
+
+We have seen that a tree with four leaves can branch in two ways. Both occur even when the other two shadows are paths.
+
+\begin{proposition}\label{prop:new}
+There are lattice cycles $N_1$ and $N_2$ of $54$ and $46$ steps, respectively, with the following properties. In both cases the $yz$- and $xz$-shadows are paths and the $xy$-shadow is a tree with four leaves. The $xy$-shadow of $N_1$ has two branch points of degree three. That of $N_2$ has a single branch point of degree four.
+\end{proposition}
+
+We describe $N_1$ and $N_2$ in Sections~\ref{sec:N1}
+and~\ref{sec:N2}, respectively, and $E_{333}$ in
+Section~\ref{sec:e333}. For each cycle we give its
+starting point $v_0$ and a \emph{direction string},
+with one letter for each successive step.
+
+The letters \texttt{X}, \texttt{Y} and \texttt{Z}
+denote unit steps in the positive $x$-, $y$- and
+$z$-directions, respectively, and the corresponding
+lowercase letters denote steps in the opposite directions.
+Spaces are added for readability.
+
+For example, the direction string of $N_1$ begins with
+\texttt{YzX}, so its first three steps are
+\[
+(0,0,1) \xrightarrow{\texttt{Y}} (0,1,1)
+\xrightarrow{\texttt{z}} (0,1,0)
+\xrightarrow{\texttt{X}} (1,1,0).
+\]
+
+We number the steps from~$1$, so step~$r$ runs from
+$v_{r-1}$ to $v_r$. In each example, one can check directly
+that $v_0,\ldots,v_{n-1}$ are distinct and $v_n=v_0$,
+where $n$ is the number of steps.
+
+We list the vertices of each path shadow in order from one end to the other. The projected walk may start in the middle of the list and may traverse an edge many times. For instance, the starting point of $N_1$ projects onto the $yz$-plane at $(0,1)$, the sixth vertex in the first list below.
+
+To verify a list, check that its entries are distinct and consecutive entries are at distance~$1$. Then check that each projected step either collapses to a point or joins two consecutive entries, and that every listed segment occurs.
+
+For the other shadows we give the numbers of vertices and edges. Since each shadow is connected, it is a tree as soon as it has one fewer edge than vertices. The figures show all the projected edges.
+
+\subsection{\texorpdfstring{The cycle $N_1$}{The cycle N1}}\label{sec:N1}
+
+\begin{proof}[Proof of Proposition~\ref{prop:new} for $N_1$]
+The cycle $N_1$ starts at $(0,0,1)$ and has the $54$-letter direction string
+\[
+\dirs{YzXXYx\ xZYzYZ\ ZyZyXY\ XzXZXz\ YzzyxZ\ xxyXXz\ yXZyZZ\ YxzYxy\ Zxxyzz}.
+\]
+It lies in $[0,4]\times[0,4]\times[0,3]$. Its $yz$-shadow is the path through the $18$ points
+\[
+\begin{aligned}
+&(2,2),(1,2),(1,3),(0,3),(0,2),(0,1),(1,1),(1,0),(2,0),\\
+&(2,1),(3,1),(3,0),(4,0),(4,1),(4,2),(3,2),(3,3),(2,3).
+\end{aligned}
+\]
+Its $xz$-shadow is the path through the $19$ points
+\[
+\begin{aligned}
+&(1,1),(2,1),(3,1),(3,0),(4,0),(4,1),(4,2),(4,3),(3,3),(3,2),\\
+&(2,2),(2,3),(1,3),(0,3),(0,2),(0,1),(0,0),(1,0),(2,0).
+\end{aligned}
+\]
+Its $xy$-shadow is a tree with $18$ lattice points and $17$ unit segments. The branch points are $(1,2)$ and $(2,2)$, both of degree three, and the leaves are the four corners $(0,0)$, $(0,4)$, $(4,0)$, $(4,4)$. Figure~\ref{fig:N1} shows the three shadows.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62,line width=1.1pt]
+\path (-1.1,-1.37) -- (14.9,0);
+\begin{scope}
+\gridpts{4}{3}
+\draw (0,1)--(0,2); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,0)--(1,1); \draw (1,0)--(2,0); \draw (1,2)--(1,3); \draw (1,2)--(2,2); \draw (2,0)--(2,1); \draw (2,1)--(3,1); \draw (2,3)--(3,3); \draw (3,0)--(3,1); \draw (3,0)--(4,0); \draw (3,2)--(3,3); \draw (3,2)--(4,2); \draw (4,0)--(4,1); \draw (4,1)--(4,2);
+\lf{2,2} \lf{2,3}
+\node at (2,-0.9) {$yz$-shadow};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\gridpts{4}{3}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,0)--(2,0); \draw (1,1)--(2,1); \draw (1,3)--(2,3); \draw (2,1)--(3,1); \draw (2,2)--(2,3); \draw (2,2)--(3,2); \draw (3,0)--(3,1); \draw (3,0)--(4,0); \draw (3,2)--(3,3); \draw (3,3)--(4,3); \draw (4,0)--(4,1); \draw (4,1)--(4,2); \draw (4,2)--(4,3);
+\lf{1,1} \lf{2,0}
+\node at (2,-0.9) {$xz$-shadow};
+\end{scope}
+\begin{scope}[xshift=12.4cm]
+\gridpts{4}{4}
+\draw (0,0)--(0,1); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,2)--(1,2); \draw (0,3)--(0,4); \draw (1,1)--(2,1); \draw (1,2)--(1,3); \draw (1,2)--(2,2); \draw (1,3)--(2,3); \draw (2,1)--(2,2); \draw (2,2)--(3,2); \draw (2,3)--(3,3); \draw (3,1)--(3,2); \draw (3,1)--(4,1); \draw (3,3)--(4,3); \draw (4,0)--(4,1); \draw (4,3)--(4,4);
+\bp{1,2} \bp{2,2} \lf{0,0} \lf{0,4} \lf{4,0} \lf{4,4}
+\node at (2,-0.9) {$xy$-shadow};
+\end{scope}
+\end{tikzpicture}
+\caption{The three shadows of $N_1$. In each panel the first coordinate in the label runs horizontally and the second vertically, with the origin at the lower left. Grey dots show the ambient grid. Only grid points on the drawn segments are vertices of the shadow graph. Open circles mark leaves and filled circles mark branch points.}
+\label{fig:N1}
+\end{figure}
+
+\subsection{\texorpdfstring{The cycle $N_2$}{The cycle N2}}\label{sec:N2}
+
+\begin{proof}[Proof of Proposition~\ref{prop:new} for $N_2$]
+The cycle $N_2$ starts at $(0,0,0)$ and has the $46$-letter direction string
+\[
+\dirs{XZXZxx\ ZYXZYX\ yzXyzz\ zYxYXZ\ YZyZxY\ Zxzxyz\ YXXzyx\ zyxy}.
+\]
+It lies in $[0,3]\times[0,3]\times[0,4]$. Its $yz$-shadow is the path through the $16$ points
+\[
+\begin{aligned}
+&(2,4),(1,4),(1,3),(0,3),(0,2),(0,1),(0,0),(1,0),\\
+&(2,0),(2,1),(3,1),(3,2),(2,2),(2,3),(3,3),(3,4).
+\end{aligned}
+\]
+Its $xz$-shadow is the path through the $17$ points
+\[
+\begin{aligned}
+&(0,0),(1,0),(1,1),(2,1),(2,2),(1,2),(0,2),(0,3),(1,3),\\
+&(1,4),(2,4),(2,3),(3,3),(3,2),(3,1),(3,0),(2,0).
+\end{aligned}
+\]
+Its $xy$-shadow is a tree on all $16$ points of $\{0,1,2,3\}^2$ with $15$ unit segments. The only branch point is $(2,2)$, of degree four, and the leaves are $(2,0)$, $(0,2)$, $(3,0)$, $(3,3)$. Figure~\ref{fig:N2} shows the three shadows.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62,line width=1.1pt]
+\path (-1.1,-1.37) -- (14.9,0);
+\begin{scope}
+\gridpts{3}{4}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,0)--(2,0); \draw (1,3)--(1,4); \draw (1,4)--(2,4); \draw (2,0)--(2,1); \draw (2,1)--(3,1); \draw (2,2)--(2,3); \draw (2,2)--(3,2); \draw (2,3)--(3,3); \draw (3,1)--(3,2); \draw (3,3)--(3,4);
+\lf{2,4} \lf{3,4}
+\node at (1.5,-0.9) {$yz$-shadow};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\gridpts{3}{4}
+\draw (0,0)--(1,0); \draw (0,2)--(0,3); \draw (0,2)--(1,2); \draw (0,3)--(1,3); \draw (1,0)--(1,1); \draw (1,1)--(2,1); \draw (1,2)--(2,2); \draw (1,3)--(1,4); \draw (1,4)--(2,4); \draw (2,0)--(3,0); \draw (2,1)--(2,2); \draw (2,3)--(2,4); \draw (2,3)--(3,3); \draw (3,0)--(3,1); \draw (3,1)--(3,2); \draw (3,2)--(3,3);
+\lf{0,0} \lf{2,0}
+\node at (1.5,-0.9) {$xz$-shadow};
+\end{scope}
+\begin{scope}[xshift=12.4cm]
+\gridpts{3}{3}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,0)--(2,0); \draw (1,1)--(1,2); \draw (1,2)--(2,2); \draw (1,3)--(2,3); \draw (2,1)--(2,2); \draw (2,1)--(3,1); \draw (2,2)--(2,3); \draw (2,2)--(3,2); \draw (3,0)--(3,1); \draw (3,2)--(3,3);
+\bp{2,2} \lf{2,0} \lf{0,2} \lf{3,0} \lf{3,3}
+\node at (1.5,-0.9) {$xy$-shadow};
+\end{scope}
+\end{tikzpicture}
+\caption{The shadows of $N_2$, with the conventions of Figure~\ref{fig:N1}.}
+\label{fig:N2}
+\end{figure}
+
+\emph{How we found the cycles.}
+We used the CP-SAT solver of Google OR-Tools~\cite{CPSAT}. In a fixed box of lattice points we asked for a single lattice cycle whose $yz$- and $xz$-shadows are paths and whose $xy$-shadow is a tree of weight $\br^*\le2$. The solver found $N_1$ and $N_2$ in the boxes given above.
+
+\subsection{\texorpdfstring{The cycle $E_{333}$}{The cycle E333}}\label{sec:e333}
+
+If all three shadows are cycle-free and none is a path, each has at least three leaves. We next attain this bound in all three shadows at once.
+
+\begin{proposition}\label{prop:e333}
+There is a lattice cycle $E_{333}$ with $28$ steps whose three shadows are trees with exactly three leaves each. Each has a single branch point, of degree three.
+\end{proposition}
+
+\begin{proof}
+The cycle $E_{333}$ starts at $(0,1,0)$ and has the $28$-letter direction string
+\[
+\dirs{XYxZZX\ zXzyZy\ xZZXzY\ ZYxyzx\ yzYz}.
+\]
+It lies in $[0,2]\times[0,2]\times[0,3]$. The $yz$-, $xz$- and $xy$-shadows have $11$, $11$ and $9$ lattice points and $10$, $10$ and $8$ unit segments, respectively. Thus all three are trees. Each tree has a single branch point of degree three and hence three leaves. The branch point is at $(0,2)$ in the $yz$-shadow and at $(1,2)$ in each of the other two shadows (Figure~\ref{fig:e333}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62,line width=1.1pt]
+\path (-1.1,-1.37) -- (14.9,0);
+\begin{scope}
+\gridpts{2}{3}
+\draw (0,1)--(0,2); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,2)--(1,2); \draw (1,0)--(1,1); \draw (1,0)--(2,0); \draw (1,2)--(1,3); \draw (1,3)--(2,3); \draw (2,0)--(2,1); \draw (2,1)--(2,2);
+\bp{0,2} \lf{0,3} \lf{2,2} \lf{2,3}
+\node at (1,-0.9) {$yz$-shadow};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\gridpts{2}{3}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(1,2); \draw (1,1)--(1,2); \draw (1,1)--(2,1); \draw (1,2)--(1,3); \draw (1,3)--(2,3); \draw (2,0)--(2,1); \draw (2,2)--(2,3);
+\bp{1,2} \lf{1,0} \lf{2,0} \lf{2,2}
+\node at (1,-0.9) {$xz$-shadow};
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+\gridpts{2}{2}
+\draw (0,0)--(0,1); \draw (0,1)--(1,1); \draw (0,2)--(1,2); \draw (1,0)--(2,0); \draw (1,1)--(1,2); \draw (1,2)--(2,2); \draw (2,0)--(2,1); \draw (2,1)--(2,2);
+\bp{1,2} \lf{0,0} \lf{0,2} \lf{1,0}
+\node at (1,-0.9) {$xy$-shadow};
+\end{scope}
+\end{tikzpicture}
+\caption{The shadows of $E_{333}$, with the conventions of Figure~\ref{fig:N1}.}
+\label{fig:e333}
+\end{figure}
+
+\section{Prescribing the numbers of leaves and branch points}\label{sec:real}
+
+The cycles $N_1$ and $N_2$ both have leaf triple $(2,2,4)$. Starting from $N_2$, we can realize every leaf triple with largest entry at least four. Prescribing the degrees as well may require a different starting cycle. The branch point of degree four in the $xy$-shadow of $N_2$ survives all our modifications. To obtain four or more leaves using only branch points of degree three, we start from $N_1$ instead.
+
+\subsection{Adding a leaf to one shadow}\label{sec:add}
+
+Suppose we want to add a leaf to the $xz$-shadow. A step parallel to the $y$-axis projects to a point in this shadow. By making a short detour on the step we can trace a new segment out and back. The difficulty is that in each of the other shadows we might leave both the old edge and the detour, creating a cycle. The key is to change \emph{all} steps that project onto either of those edges. For the steps we choose, this means changing just two more steps.
+
+\begin{lemma}\label{lem:add}
+Starting from either $N_1$ or $N_2$, we can add any prescribed finite number of branch points of degree three to each shadow independently. With $N_2$ we may prescribe, for each shadow, both the number of new branch points of degree three and the number of new branch points of degree four. These six numbers can be any nonnegative integers. All three shadows remain trees. The old branch points retain their degrees and no other branch points arise. The resulting cycle can be taken to be a lattice cycle.
+\end{lemma}
+
+\begin{proof}
+We use the same construction in all three planes. In the chosen plane we write $u$ for the horizontal coordinate and $v$ for the vertical one. We write $t$ for the remaining coordinate, so the shadow we want to change is the $uv$-shadow. In the slab $j\le t\le j+1$, a step parallel to the $t$-axis projects to a single point $(u,v)$ in this plane. We choose three such steps, over the points $A,B,C$ in Table~\ref{tab:steps}.
+
+The step over $A$ will trace the new leaf edge. The steps over $B$ and $C$ will ensure that neither of the other shadows retains a copy of the straight edge where we make a detour.
+
+\begin{table}[htbp]
+\centering
+\caption{Each row gives the three steps used to add a leaf to the indicated shadow. The coordinates of $A,B,C$ are listed in the order $(u,v)$. The last column lists the corresponding step numbers in the direction string, starting at~$1$.}\label{tab:steps}
+\smallskip
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}cccccccc@{}}
+\hline
+Cycle & Shadow & $(t,u,v)$ & $j$ & $A$ & $B$ & $C$ & Steps\\
+\hline
+$N_1$ & $yz$ & $(x,z,y)$ & 0 & $(0,1)$ & $(0,2)$ & $(3,1)$ & $3,7,51$\\
+      & $xz$ & $(y,x,z)$ & 2 & $(1,3)$ & $(1,1)$ & $(0,3)$ & $18,33,16$\\
+      & $xy$ & $(z,y,x)$ & 2 & $(1,3)$ & $(1,2)$ & $(3,3)$ & $45,49,22$\\
+\hline
+$N_2$ & $yz$ & $(x,z,y)$ & 0 & $(3,1)$ & $(3,3)$ & $(0,1)$ & $9,34,45$\\
+      & $xz$ & $(y,x,z)$ & 2 & $(0,2)$ & $(0,3)$ & $(3,2)$ & $37,35,27$\\
+      & $xy$ & $(z,y,x)$ & 3 & $(1,1)$ & $(1,2)$ & $(3,1)$ & $10,14,33$\\
+\hline
+\end{tabular}
+\end{table}
+
+To compare Table~\ref{tab:steps} with Figures~\ref{fig:N1} and~\ref{fig:N2}, note that the $xz$-shadow already has its axes in the required order, $(u,v)=(x,z)$. For the $yz$- and $xy$-shadows we interchange the axes, taking $(u,v)=(z,y)$ and $(y,x)$, respectively.
+
+The direction strings and the figures now give the following two facts for each row.
+\begin{enumerate}
+\item[(i)] Among \emph{all} steps parallel to the $t$-axis in this slab, exactly those over $A$ and $B$ have the $u$-coordinate of $A$, and exactly those over $A$ and $C$ have its $v$-coordinate.
+\item[(ii)] The $uv$-shadow contains the unit edges to the right of $A$ and $B$ and the one below $C$. For $N_2$ it also contains the one above $C$.
+\end{enumerate}
+
+For example, take the $xz$-shadow of $N_2$, so that $(t,u,v)=(y,x,z)$. Here are all six $y$-steps between $y=2$ and $y=3$, in the order in which they occur in the direction string.
+\[
+\begin{array}{c|cccccc}
+ \text{Step} &25&27&30&35&37&41\\ \hline
+ (x,z)&(3,1)&(3,2)&(2,3)&(0,3)&(0,2)&(2,1)\\
+ & &C& &B&A&
+\end{array}
+\]
+Of the other five points, only $B$ shares the $x$-coordinate of $A$, and only $C$ shares its $z$-coordinate. This gives~(i). For~(ii), steps $6$ and $9$ trace the edges to the right of $A$ and $B$, respectively. Steps $18$ and $17$ trace the edges below and above $C$, respectively.
+
+\smallskip
+\noindent\emph{One new branch point of degree three.}
+Choose rational numbers $0<d<1/10$ and $t_1,\ldots,t_4$ with
+\[
+ j+\tfrac13<t_1<t_2<t_3<t_4<j+\tfrac23.
+\]
+We describe all three replacements in order of increasing $t$. If the original step runs in the other direction, traverse the replacement in reverse.
+
+Advance in the $t$-direction as before. At each of the four levels, keep $t$ fixed and make the indicated displacement in the $uv$-plane. A dash means that we pass the level without turning.
+\[
+\begin{array}{c|cccc}
+ &t_1&t_2&t_3&t_4\\ \hline
+ A &(d,0)&(0,-d)&(0,d)&(-d,0)\\
+ B &(d,0)&\text{--}&\text{--}&(-d,0)\\
+ C &\text{--}&(0,-d)&(0,d)&\text{--}
+\end{array}
+\]
+Thus the step over $B$ copies only the $u$-moves of the step over $A$, and the step over $C$ copies only its $v$-moves. All three return to their original lines.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ old/.style={black,line width=1.05pt}, newpart/.style={teal!70!black,line width=1.65pt},
+ removed/.style={black!50,densely dashed,line width=.8pt},
+ every node/.style={font=\small}]
+\begin{scope}
+ \draw[old] (0,1.4)--(3.35,1.4);
+ \draw[newpart] (1.45,1.4)--(1.45,.35);
+ \fill (1.45,1.4) circle (3.3pt);
+ \draw[fill=white,line width=.95pt] (1.45,.35) circle (2.65pt);
+ \node[above] at (0,1.4) {$A$};
+ \node[above] at (1.45,1.4) {$A+(d,0)$};
+ \node at (1.65,-.42) {$uv$-shadow};
+\end{scope}
+\begin{scope}[xshift=4.62cm]
+ \draw[old] (0,.58)--(.55,.58) (2.8,.58)--(3.35,.58);
+ \draw[removed] (.55,.58)--(2.8,.58);
+ \draw[newpart] (.55,.58)--(.55,1.63)--(2.8,1.63)--(2.8,.58);
+ \node[below] at (.55,.58) {$t_1$};
+ \node[below] at (2.8,.58) {$t_4$};
+ \node at (1.675,-.42) {$tu$-shadow};
+\end{scope}
+\begin{scope}[xshift=9.14cm]
+ \draw[old] (0,1.4)--(1.25,1.4) (2.1,1.4)--(3.35,1.4);
+ \draw[removed] (1.25,1.4)--(2.1,1.4);
+ \draw[newpart] (1.25,1.4)--(1.25,.35)--(2.1,.35)--(2.1,1.4);
+ \node[above] at (1.25,1.4) {$t_2$};
+ \node[above] at (2.1,1.4) {$t_3$};
+ \node at (1.675,-.42) {$tv$-shadow};
+\end{scope}
+\end{tikzpicture}
+\caption{The three shadows near the modified step over $A$, shown schematically. In the first panel, a new segment is attached to an old edge. In the other two panels, the dashed segments are replaced by the indicated detours, traced by the steps over $A,B$ and $A,C$, respectively.}\label{fig:add}
+\end{figure}
+
+In the $uv$-shadow the three original steps project to points, which remain in the shadow. The horizontal moves at $A$ and $B$ and the vertical moves at $C$ follow edges already present by~(ii). The only new segment joins $A+(d,0)$ to $A+(d,-d)$, as in Figure~\ref{fig:add}. Its first end lies in the interior of an old edge. The rest of the segment lies in an open unit square, disjoint from the old shadow. The new segment is thus attached to the tree at just one end. Removing that end now leaves three components, and removing the free end leaves the tree connected. This adds one branch point of degree three and one leaf.
+
+In the $tu$-shadow, the steps over $A$ and $B$ replace the same edge by the same arc. By~(i) no other step traces that edge. The step over $C$ still traces its original edge, since its transverse moves change only $v$. Similarly, in the $tv$-shadow, the steps over $A$ and $C$ replace their common edge by the same detour, while the step over $B$ keeps its original image. Thus in each of these two shadows, a single edge is replaced by an arc with the same ends.
+
+\smallskip
+\noindent\emph{Several additions.}
+In each row, choose a different rational distance $d$ for each new branch point. Use one interval $[t_1,t_4]$ for a point of degree three and two intervals for a point of degree four. Take all the intervals in that row pairwise disjoint and in the middle third of the slab, with rational levels as above.
+
+For $N_2$, the edge above $C$ is present, so we may reverse the signs of both $v$-moves at $A$ and $C$. To obtain a branch point of degree four, use the same $d$ on its two intervals, once with each choice of sign. The two new segments meet the old edge at the same interior point, one from each side. Removing this point now leaves four components. The two free ends give two new leaves. Different values of $d$ give distinct attachment points and disjoint new segments.
+
+\smallskip
+\noindent\emph{Why the changes are independent.}
+First consider the cycle in space. Traverse each modified
+step from the end with smaller $t$. The coordinate $t$
+increases except during the transverse moves, and at each
+level, we make at most one such move, along a straight
+segment. Thus no modified step visits a point twice.
+
+On every changed part, one coordinate is in the middle third of a unit interval and the other two are within $1/10$ of integers. Changes on steps parallel to different axes cannot meet, since they have different coordinates in the middle third. Distinct parallel steps in the same slab have distinct integer pairs $(u,v)$, so their changes cannot meet either. The same separation keeps each changed part away from all unchanged steps.
+
+Now consider one shadow. The new branches lie near grid vertices, while the detours lie near the midpoints of grid edges. More precisely, a detour stays in the middle third of its edge in the direction along the edge, with transverse displacement at most $1/10$. Hence detours on distinct edges are disjoint. A new segment is within $1/10$ of a grid vertex in both coordinates, so it misses every detour. In particular, the short parts of the old edges used in~(ii) are still present. Each shadow is thus a tree obtained by replacing edges by arcs and attaching the indicated new segments.
+
+The finitely many vertices have rational coordinates and all segments are parallel to coordinate axes. A common dilation followed by subdivision into unit steps gives a lattice cycle.
+\end{proof}
+
+\subsection{The possible triples}\label{sec:triples}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{thm:triples}]
+For the triple $(3,3,3)$ we already have the cycle $E_{333}$ from Proposition~\ref{prop:e333}. It remains to realize every triple $(a,b,c)$ with $2\le a\le b\le c$ and $c\ge4$.
+
+Suppose first that all three entries are finite. The $yz$-, $xz$- and $xy$-shadows of $N_2$ have $2$, $2$ and $4$ leaves, respectively. By Lemma~\ref{lem:add} we can add $a-2$, $b-2$ and $c-4$ branch points of degree three to the respective shadows. Each addition gives one new leaf, so the resulting lattice cycle has leaf triple $(a,b,c)$.
+
+If some entries are infinite, we use the detours from the proof of Lemma~\ref{lem:add}, omitting the final dilation. We must check that the resulting curve is still a cycle and that its shadows remain cycle-free.
+
+We use only single additions. For each finite entry we make the same number of additions as before. For each infinite entry we make countably many additions in the corresponding row of Table~\ref{tab:steps}. Choose disjoint intervals $[t_1,t_4]$ tending to $j+1/2$ from below, and distinct distances $d$ decreasing to zero.
+
+In space, the detours on each of the three steps in this row accumulate at its midpoint. The midpoint of the step over $A$ projects to $A$, where the new segments accumulate in the $uv$-shadow.
+
+Parametrize each replacement in the time originally taken to cross its interval. The diameters of the replacements tend to zero and their ends tend to the original midpoint. The parametrization is therefore continuous at the midpoint. As before, the order of the moves ensures that no point of a modified step is visited twice. By the separation argument in Lemma~\ref{lem:add}, distinct steps still meet only at common ends. Thus the resulting curve is a cycle.
+
+To parametrize a replacement arc in either of the other two shadows, omit the moves that project to points. On each interval, traverse the remaining pieces in the time originally allotted to that interval. As before, the order of the moves gives injectivity, and the shrinking diameters give continuity at the midpoint.
+
+Fix one shadow $X$. First set aside the new segments, keeping their attachment points. What remains is a finite tree $T$ homeomorphic to the original shadow. Indeed, each old edge has been replaced by an arc with the same ends, possibly the edge itself. By the separation argument in Lemma~\ref{lem:add}, the arcs meet exactly as the old edges did. Homeomorphisms from the old edges to their replacements that fix the ends therefore fit together to give the desired homeomorphism.
+
+Each new segment meets $T$ at a single point in the interior of an edge. The segments are pairwise disjoint. If there are infinitely many, they shrink to the point $A$ of the corresponding row of Table~\ref{tab:steps}, and $A$ belongs to $T$.
+
+To see that $X$ is cycle-free, take any new segment $S$ and let $p$ be its attachment point. The union of $T$ and all the other segments is closed, since the only possible accumulation point of distinct segments is $A\in T$. Hence $S\setminus\{p\}$ is both open and closed in $X\setminus\{p\}$. If a cycle $D$ met $S\setminus\{p\}$, the connected set $D\setminus\{p\}$ would lie entirely in $S\setminus\{p\}$. This would give $D\subseteq S$, which is impossible. A cycle in $X$ would therefore have to lie in $T$.
+
+Thus $X$ is a dendrite by Lemma~\ref{lem:dendrite}(i). Fix $p\in T$. By part~(iv) of the same lemma, exactly $\deg_T(p)$ components of $X\setminus\{p\}$ meet $T$. Each new segment still meets $T$ unless it was attached at $p$. In that case the segment without $p$ forms one extra component.
+
+Each attachment point thus has degree three. All other points of $T$ retain their degrees. This includes $A$, since even when infinitely many segments accumulate there, none is attached at $A$.
+
+Removing the free end of a new segment leaves $X$ connected, while removing an interior point of the segment leaves two components. Each addition therefore gives one new leaf and one new branch point, even when there are infinitely many additions. This proves the converse.
+\end{proof}
+
+The same construction lets us prescribe the number of branch points in each shadow. Here we record the counts in the order $yz,xz,xy$, without sorting them.
+
+\begin{corollary}\label{cor:counts}
+The possible ordered triples of numbers of distinct branch points in three cycle-free shadows are all triples in $\{0,1,2,\ldots,\infty\}^3$ except $(0,0,0)$. Every finite triple on this list occurs for a lattice cycle.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:dendrite}(vi), three shadows without branch points would all be paths, contrary to Theorem~\ref{thm:main}.
+
+Conversely, permute the coordinates so that the prescribed count for the $xy$-shadow is positive. The counts for $N_2$ are $(0,0,1)$. Each single addition above creates one branch point in the chosen shadow and leaves the other two counts unchanged. Infinitely many additions give infinitely many distinct branch points. Once we have the desired counts, we undo the permutation of the coordinates.
+\end{proof}
+
+\subsection{Prescribing the degrees on the lattice}
+
+In a cycle-free shadow of a lattice cycle, a branch point has degree three or four, since the edges at a grid point can leave it in only four directions. By~\eqref{eq:leaves}, a tree shadow with $p$ branch points of degree three and $q$ of degree four has $2+p+2q$ leaves. We can prescribe both numbers in each of the three shadows, provided the resulting leaf counts satisfy Theorem~\ref{thm:triples}.
+
+\begin{theorem}\label{thm:degrees}
+For each $s\in\{yz,xz,xy\}$, let $p_s,q_s$ be nonnegative integers and put $\ell_s=2+p_s+2q_s$. We require the $s$-shadow to be a tree with exactly $p_s$ branch points of degree three and $q_s$ of degree four. A lattice cycle meeting all three requirements exists if and only if
+\[
+\max_s\ell_s\ge4\qquad\text{or}\qquad \ell_{yz}=\ell_{xz}=\ell_{xy}=3.
+\]
+\end{theorem}
+
+\begin{proof}
+If such a cycle exists, its $s$-shadow has $\ell_s$ leaves by~\eqref{eq:leaves}. The stated condition follows from Theorem~\ref{thm:triples}.
+
+Conversely, suppose the condition holds. If all three leaf counts are three, then $p_s+2q_s=1$ forces $p_s=1$ and $q_s=0$ for every $s$. The cycle $E_{333}$ has exactly these degrees. We may therefore assume that some $\ell_s\ge4$.
+
+If we need a branch point of degree four, we can use the one already present in $N_2$. Permute the axes so that $q_{xy}\ge1$. By Lemma~\ref{lem:add}, we can add $p_{xy}$ branch points of degree three and $q_{xy}-1$ of degree four in the $xy$-shadow, and all the prescribed branch points in the other two shadows.
+
+Finally, suppose we want all branch points to have degree three. We may permute the axes so that $\ell_{xy}\ge4$. Then $p_{xy}=\ell_{xy}-2\ge2$, so we can start from $N_1$. We need only add $p_{xy}-2$ branch points of degree three to the $xy$-shadow and the full prescribed number to each of the other two shadows.
+
+In either case we undo the permutation of the axes.
+\end{proof}
+
+\section{Relation to the work of Bose et al.}\label{sec:bddkv}
+
+In their concluding remarks, Bose et al.~\cite{BDDKV} ask how few branch points the three shadows of a cycle can have in total, assuming that all three shadows are cycle-free. Rickard's cycle gives an upper bound of six, and \cite[Theorem~5]{BDDKV} gives a lower bound of one.
+
+Two statements in~\cite{BDDKV} bear on this question. The first concerns cycles with a path shadow. Bose et al.\ state it without proof, referring to the technique of \cite[Section~2]{BDDKV}, and say that it implies a lower bound of three on the total. Their conjecture makes a claim about each shadow separately. We give both statements in our notation.
+\begin{quote}
+\textbf{\cite[Theorem~9]{BDDKV}.} \emph{There is no cycle in $\R^3$ with three cycle-free shadows such that one shadow is a path and the other two have at most one branch point each.}
+
+\textbf{\cite[Conjecture~1]{BDDKV}.} \emph{If the shadows of a cycle in $\R^3$ are all cycle-free, then each shadow has at least two branch points.}
+\end{quote}
+Bose et al.~\cite{BDDKV} specify no weights. We consider both the usual count $\br$, in which each branch point counts once, and the count $\br^*$ from Section~\ref{sec:def}, in which a point of degree~$k\ge3$ has weight $k-2$.
+
+\subsection{Simms' cycle}\label{sec:simms}
+
+A path has no branch points, so any cycle with three cycle-free shadows including a path refutes \cite[Conjecture~1]{BDDKV}. Examples include $N_1$, $N_2$ and the four cycles of~\cite{Tatham3}.
+
+A cycle found by Dan Simms~\cite{Tatham,Goucher} shows that the conjecture fails even when none of the shadows is a path.
+
+\begin{observation}\label{prop:simms}
+The three shadows of Simms' $24$-step lattice cycle are trees. The $yz$- and $xz$-shadows each have one branch point and the $xy$-shadow has two. All four branch points have degree three. Hence \cite[Conjecture~1]{BDDKV} does not hold, whichever of the two counts is used.
+\end{observation}
+
+\begin{proof}
+The source code of Tatham's web page~\cite{Tatham} gives the following direction string for Simms' cycle.
+\[
+\dirs{YXXyzz\ YxYXZZ\ xzyxYz\ yyZXZx}.
+\]
+
+We start the walk at $(0,0,2)$, so that the cycle lies in $[0,2]^3$. Unlike Rickard's cycle, it passes through the central point $(1,1,1)$ of its bounding box~\cite{Goucher}. Each shadow has $9$ lattice points and $8$ unit segments and is a tree. The only branch points in the $yz$- and $xz$-shadows are $(2,1)$ and $(1,2)$, respectively. In the $xy$-shadow, they are $(0,1)$ and $(1,1)$. All four have degree three, so each has weight one.
+\end{proof}
+
+In $E_{333}$ even the $xy$-shadow has just one branch point, as we saw in Proposition~\ref{prop:e333}.
+
+\subsection{\texorpdfstring{Theorem~9 of~\cite{BDDKV} and the two counts}{Theorem 9 of Bose et al. and the two counts}}\label{sec:thm9}
+
+With the usual count $\br$, the cycle $N_2$ contradicts \cite[Theorem~9]{BDDKV}. Both $\pi_{yz}(N_2)$ and $\pi_{xz}(N_2)$ are paths, and $\pi_{xy}(N_2)$ has just one branch point.
+
+The assertion also fails if we require \emph{exactly one} shadow to be a path. Suppose the other two shadows are trees with one branch point each. For a lattice cycle each of these points has degree three or four. They cannot both have degree three, since that would give the forbidden leaf triple $(2,3,3)$.
+
+The two remaining pairs of degrees, up to order, are $(3,4)$ and $(4,4)$. Both occur by Theorem~\ref{thm:degrees}. The following two short examples illustrate the difference between counting branch points and adding their weights.
+
+\begin{proposition}\label{prop:p234}
+There are lattice cycles $P_{234}$ and $P_{244}$ of $34$ and $44$ steps, respectively, with the following properties. In both cases the $yz$-shadow is a path and the $xz$- and $xy$-shadows are trees with one branch point each. For $P_{234}$ these two branch points have degrees three and four, respectively. For $P_{244}$ both have degree four.
+\end{proposition}
+
+\begin{proof}
+Start $P_{234}$ at $(0,1,0)$ and $P_{244}$ at $(0,2,0)$, with the respective direction strings
+\[
+\begin{gathered}
+\dirs{XYxYZZ\ ZyXzyX\ YZYzxz\ XzyyZx\ yZZYxy\ zzYz},\\
+\dirs{YZZyZZ\ Xyxyzz\ zzYXZY\ XXyxzy\ ZZxZXZ\ YXYxzx\ zYXzxz\ yx}.
+\end{gathered}
+\]
+The walks return to their starting points after visiting $34$ and $44$ distinct lattice points in $[0,2]\times[0,3]\times[0,3]$ and $[0,3]\times[0,3]\times[0,4]$, respectively. Counting each projected edge once gives the following table, where $n_k$ counts vertices of degree $k$ in the shadow graph.
+\[
+\begin{array}{c|cc|rrrr|c}
+\text{Shadow}& |V| & |E| & n_1 & n_2 & n_3 & n_4 &\text{Branch point}\\ \hline
+\pi_{yz}(P_{234})&14&13&2&12&0&0&\text{none}\\
+\pi_{xz}(P_{234})&12&11&3&8&1&0&(1,2)\\
+\pi_{xy}(P_{234})&11&10&4&6&0&1&(1,1)\\ \hline
+\pi_{yz}(P_{244})&16&15&2&14&0&0&\text{none}\\
+\pi_{xz}(P_{244})&17&16&4&12&0&1&(2,1)\\
+\pi_{xy}(P_{244})&14&13&4&9&0&1&(1,2)
+\end{array}
+\]
+Each graph is connected with one fewer edge than vertices, hence a tree. The $yz$-shadow in each row of Figure~\ref{fig:p234} has just two leaves and is therefore a path.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.62,line width=1.1pt]
+\path (-1.1,-1.37) -- (14.9,0);
+\begin{scope}
+\gridpts{3}{3}
+\draw (0,1)--(0,2); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,0)--(1,1); \draw (1,0)--(2,0); \draw (1,2)--(2,2); \draw (2,0)--(3,0); \draw (2,2)--(2,3); \draw (2,3)--(3,3); \draw (3,0)--(3,1); \draw (3,1)--(3,2); \draw (3,2)--(3,3);
+\lf{1,2} \lf{1,3}
+\node at (1.5,-0.9) {$yz$-shadow};
+\end{scope}
+\begin{scope}[xshift=5.9cm]
+\gridpts{2}{3}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(0,3); \draw (0,3)--(1,3); \draw (1,1)--(1,2); \draw (1,1)--(2,1); \draw (1,2)--(1,3); \draw (1,2)--(2,2); \draw (2,0)--(2,1); \draw (2,2)--(2,3);
+\bp{1,2} \lf{1,0} \lf{2,0} \lf{2,3}
+\node at (1,-0.9) {$xz$-shadow};
+\end{scope}
+\begin{scope}[xshift=11.3cm]
+\gridpts{2}{3}
+\draw (0,0)--(0,1); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,2)--(1,2); \draw (1,0)--(1,1); \draw (1,1)--(1,2); \draw (1,1)--(2,1); \draw (1,3)--(2,3); \draw (2,1)--(2,2); \draw (2,2)--(2,3);
+\bp{1,1} \lf{0,0} \lf{0,3} \lf{1,0} \lf{1,3}
+\node at (1,-0.9) {$xy$-shadow};
+\end{scope}
+
+\end{tikzpicture}\par\medskip
+\begin{tikzpicture}[scale=0.62,line width=1.1pt]
+\path (-1.1,-1.37) -- (14.9,0);
+\begin{scope}
+\gridpts{3}{4}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(0,3); \draw (0,3)--(0,4); \draw (0,4)--(1,4); \draw (1,0)--(1,1); \draw (1,1)--(2,1); \draw (1,4)--(2,4); \draw (2,0)--(3,0); \draw (2,2)--(2,3); \draw (2,2)--(3,2); \draw (2,3)--(2,4); \draw (3,0)--(3,1); \draw (3,1)--(3,2);
+\lf{2,0} \lf{2,1}
+\node at (1.5,-0.9) {$yz$-shadow};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\gridpts{3}{4}
+\draw (0,0)--(0,1); \draw (0,0)--(1,0); \draw (0,1)--(0,2); \draw (0,2)--(0,3); \draw (0,3)--(0,4); \draw (0,4)--(1,4); \draw (1,0)--(1,1); \draw (1,1)--(2,1); \draw (1,2)--(1,3); \draw (1,2)--(2,2); \draw (1,3)--(2,3); \draw (2,0)--(2,1); \draw (2,1)--(2,2); \draw (2,1)--(3,1); \draw (2,3)--(2,4); \draw (2,4)--(3,4);
+\bp{2,1} \lf{1,4} \lf{2,0} \lf{3,1} \lf{3,4}
+\node at (1.5,-0.9) {$xz$-shadow};
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+\gridpts{3}{3}
+\draw (0,0)--(0,1); \draw (0,1)--(1,1); \draw (0,2)--(0,3); \draw (0,2)--(1,2); \draw (1,0)--(2,0); \draw (1,1)--(1,2); \draw (1,2)--(1,3); \draw (1,2)--(2,2); \draw (1,3)--(2,3); \draw (2,0)--(2,1); \draw (2,1)--(3,1); \draw (2,2)--(3,2); \draw (3,1)--(3,2);
+\bp{1,2} \lf{0,0} \lf{0,3} \lf{1,0} \lf{2,3}
+\node at (1.5,-0.9) {$xy$-shadow};
+\end{scope}
+\end{tikzpicture}
+\caption{The shadows of $P_{234}$ (top) and $P_{244}$ (bottom). In the middle column, the unique branch point has degree three above and four below. Both right-hand trees have a single branch point of degree four.}\label{fig:p234}
+\end{figure}
+
+Consider now the weighted version of \cite[Theorem~9]{BDDKV}. If the shadows of $\gamma$ are cycle-free and $\pi_{yz}(\gamma)$ is a path, it asserts that
+\[
+\max\bigl\{\br^*(\pi_{xz}(\gamma)),\br^*(\pi_{xy}(\gamma))\bigr\}\ge 2.
+\]
+
+Since $\br^*$ counts leaves minus two, this is exactly Theorem~\ref{thm:main}. In the order $yz,xz,xy$, the shadow weights for $N_2$, $P_{234}$ and $P_{244}$ are $(0,0,2)$, $(0,1,2)$ and $(0,2,2)$, respectively. All three examples attain equality in the bound on the maximum. Their total weights, however, are $2$, $3$ and $4$.
+
+\subsection{The two minima}
+
+The restriction in \cite[Theorem~9]{BDDKV} concerns the maximum of the counts in two shadows. On its own it would still allow a total of two, although Bose et al.\ claim a lower bound of three. Consider $N_1$. Its $yz$- and $xz$-shadows are paths and its $xy$-shadow has two branch points of degree three. The counts are therefore $(0,0,2)$ under either convention. Whichever path we choose, one of the other two shadows has count two. Thus $N_1$ satisfies the restriction in \cite[Theorem~9]{BDDKV} in every coordinate order, yet the total is only two.
+
+\begin{corollary}\label{cor:min}
+Among cycles whose three shadows are cycle-free, the minimum total number of branch points is~$1$, attained by $N_2$. The minimum total weight is~$2$, attained by both $N_1$ and $N_2$.
+\end{corollary}
+
+\begin{proof}
+The first minimum follows from Corollary~\ref{cor:counts}. For the second, the total weight is the total number of leaves minus six, hence at least two by Theorem~\ref{thm:triples}, with equality precisely for leaf triple $(2,2,4)$. Proposition~\ref{prop:new} gives the stated examples.
+\end{proof}
+
+For lattice cycles, every minimizer of the total number of branch points also minimizes the total weight. Indeed, if the three cycle-free shadows have just one branch point between them, two shadows are paths. By Corollary~\ref{cor:two} the third has at least four leaves, so its unique branch point has degree at least four by~\eqref{eq:leaves}. On the grid its degree is at most four, hence its weight is two. The converse fails for $N_1$, whose two branch points both have degree three.
+
+Finally, we can fix the number of path shadows. With two paths, $N_2$ already attains both minima. If exactly one shadow is a path, the other two each have a branch point, and at least one of them has four or more leaves by Theorem~\ref{thm:main}. Hence the total count is at least two and the total weight is at least three. The cycle $P_{234}$ attains both bounds.
+
+If none of the shadows is a path, each contributes at least one to both totals, and $E_{333}$ attains equality in both. Table~\ref{tab:minima} summarizes the three cases.
+
+\begin{table}[htbp]
+\centering
+\caption{Minimum totals for cycles with three cycle-free shadows, according to the number of path shadows. The example in each row attains both minima.}\label{tab:minima}
+\smallskip
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccc@{}}
+\hline
+Path shadows & Minimum count & Minimum weight & Example\\
+\hline
+$2$ & $1$ & $2$ & $N_2$\\
+$1$ & $2$ & $3$ & $P_{234}$\\
+$0$ & $3$ & $3$ & $E_{333}$\\
+\hline
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section*{Funding}
+
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of competing interest}
+The authors declare no competing interests.
+
+\section*{Data availability}
+
+The starting points and direction strings of all six
+examples are given in the paper. The supplementary
+material contains a program that checks the cycles
+$N_1$, $N_2$, $E_{333}$, $P_{234}$ and Simms' cycle,
+as well as the search code used to find $N_1$ and $N_2$,
+with instructions for running it.
+
+The supplementary Lean~4~\cite{Lean4} files, using
+Mathlib~\cite{Mathlib}, formalize the combinatorial
+checks for these five cycles, the finite graph
+identity~\eqref{eq:leaves} and the linear algebra in
+Corollary~\ref{cor:dir}. The topological arguments and
+the constructions in Section~\ref{sec:real} have not
+been formalized.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+The first author, working with Claude Opus, established
+Corollaries~\ref{cor:two} and~\ref{cor:min}, found the cycles $N_1$, $N_2$, $E_{333}$ and $P_{234}$, and conjectured that
+$(2,3,3)$ cannot occur as a leaf triple. Claude Opus wrote
+the arguments, programs and text of an earlier version,
+which Claude Fable and Claude Mythos checked.
+
+The second author settled this conjecture by proving
+Theorem~\ref{thm:main}, developed the constructions and
+obtained the classification results in Section~\ref{sec:real},
+and found the cycle $P_{244}$, with the help of ChatGPT.
+
+The second author substantially restructured and rewrote
+the manuscript. 
+Both authors have reviewed the final manuscript and take
+full responsibility for its contents.
+
+\appendix
+\section{Proofs of the topological lemmas}\label{app:top}
+
+\begin{proof}[Proof of Lemma~\ref{lem:order}]
+Fix a subdivision of the finite tree $X$ and let $v$ be a vertex of degree $k$ in the corresponding graph. Deleting $v$ from the graph leaves $k$ components, one for each neighbour of $v$. To obtain $X\setminus\{v\}$, put back each incident edge without $v$, attaching it to the component containing its other end.
+
+The resulting $k$ sets are connected and disjoint. Each is closed in $X\setminus\{v\}$, being a finite union of edges with $v$ removed. Since there are only finitely many sets, each is also open in $X\setminus\{v\}$. They are therefore exactly its components.
+
+An interior point of an edge becomes a vertex of degree two when we subdivide there.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dendrite}]
+We use part~(iii) and the first assertion of~(vi) as quoted in Section~\ref{sec:def}.
+
+(i) Let $f$ map a circle $S$ continuously onto a subset $X$ of a metric space. Then $X$ is a compact connected metric space. Let $U$ be open in $X$ and $C$ a component of $U$. Each component of the open set $f^{-1}(U)$ of $S$ is mapped into a connected subset of $U$, hence into a single component of $U$. It follows that $f^{-1}(C)$ is a union of components of $f^{-1}(U)$, all open in $S$. The complement $S\setminus f^{-1}(C)$ is compact, and so is its image $X\setminus C$. Hence $C$ is open in $X$. Since the components of open sets of $X$ are open, $X$ is locally connected.
+
+A shadow of a cycle is such an image. If it is cycle-free, it is a dendrite. It cannot be a point, since then the cycle would lie on a line.
+
+(ii) Since the dendrite $X$ is connected, applying~(iii) to the whole space $X$ gives an arc joining $p$ and $q$. Suppose two different arcs $I,I'$ join $p$ and $q$, and let $z\in I\setminus I'$ after interchanging them if necessary. The component of $I\setminus I'$ containing $z$ is an open subarc $(u,v)$ of $I$ with $u,v\in I'$ and $u\ne v$, since $p,q\in I'$. Then $(u,v)$ together with the subarc of $I'$ from $u$ to $v$ is a cycle in $X$, a contradiction.
+
+We next show that every connected set $Y\subseteq X$ containing $p$ and $q$ contains the entire arc $[p,q]$. Removing any interior point $w$ of $[p,q]$ separates $p$ from $q$. Indeed, if they were in the same component of $X\setminus\{w\}$, then by~(iii) an arc in that component would join them, contradicting uniqueness. If $w\notin Y$, the connected set $Y$ would lie in one component of $X\setminus\{w\}$. This is impossible, so $[p,q]\subseteq Y$.
+
+(iv) Let $Y$ be a nonempty compact connected subset of a dendrite $X$. By~(ii), the intersection of two connected subsets of $X$ contains the arc between any two of its points. In particular, intersecting $Y$ with the connected open neighbourhoods in $X$ gives a basis of connected open neighbourhoods in $Y$. Thus $Y$ is locally connected, and hence a dendrite.
+
+Now fix $p\in Y$. Intersect each component of $X\setminus\{p\}$ with $Y$ and discard the empty intersections. The remaining sets are connected by~(ii), and no connected subset of $Y\setminus\{p\}$ can meet two of them. They are therefore exactly the components of $Y\setminus\{p\}$. Thus $\deg_Y(p)\le\deg_X(p)$.
+
+For the equality assertion, let $C$ be a component of $X\setminus\{p\}$ and take $q\in C$. The arc $[p,q]$ lies in $C$ except for $p$, so $p\in\overline C$. Hence if $Y$ contains a neighbourhood of $p$, it meets every such component.
+
+(v) Let $X$ be a nondegenerate dendrite and choose $n\ge2$ distinct leaves $e_1,\ldots,e_n$ of $X$. We claim that
+\[
+    Y=[e_1,e_2]\cup\dots\cup[e_1,e_n]
+\]
+is a finite tree. Start with $[e_1,e_2]$ and add the other arcs one at a time. Each new arc meets the tree built so far in a closed initial subarc, possibly just $\{e_1\}$. Indeed, the intersection is compact, contains $e_1$ and is connected by~(ii). Thus at each step we attach at most one arc by one end, subdividing an edge at the attachment point if necessary.
+
+Now suppose we have chosen all the leaves. To prove that $Y=X$, fix $p\in X$. We claim that every component $C$ of $X\setminus\{p\}$ contains a leaf of $X$.
+
+Indeed, $C$ is closed in $X\setminus\{p\}$ and $p\in\overline C$ by the argument in~(iv), so $\overline C=C\cup\{p\}$. By~(iv), $\overline C$ is a nondegenerate dendrite. It has at least two leaves by the result quoted above, so we can choose a leaf $e\ne p$. Since $C$ is open in $X$ by~(iii), $\overline C$ contains a neighbourhood of $e$ in $X$. By~(iv), $\deg_X(e)=\deg_{\overline C}(e)=1$, as claimed.
+
+If $p\in X\setminus Y$, then $p$ is not a leaf, so $X\setminus\{p\}$ has at least two components. Each contains a leaf, whereas the connected set $Y$ contains all the leaves and avoids $p$. This is impossible.
+
+(vi) It remains to relate the number of leaves to the degrees of the branch points. A nondegenerate dendrite $X$ with finitely many leaves is a finite tree by~(v). Hence~\eqref{eq:leaves} holds, and if $X$ is not an arc, it has a branch point and at least three leaves.
+
+Now suppose $X$ has infinitely many leaves. For any $n\ge3$, choose $n$ of them, $e_1,\dots,e_n$. By the first part of~(v), the union $Y$ of the arcs $[e_1,e_j]$, $2\le j\le n$, is a finite tree. By~(iv), $\deg_Y(p)\le\deg_X(p)$ for every $p\in Y$. Thus each $e_j$ is a leaf of $Y$, and every branch point of $Y$ is a branch point of $X$ of at least the same degree.
+
+Let $B_Y$ be the finite set of branch points of $Y$. By~\eqref{eq:leaves},
+\[
+  \sum_{v\in B_Y}(\deg_X(v)-2)
+  \ \ge\ \sum_{v\in B_Y}(\deg_Y(v)-2)
+  \ \ge\ n-2.
+\]
+We have found a finite subsum of at least $n-2$ for every $n\ge3$. The sum over all branch points of $X$ is therefore infinite.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BDDKV}
+P.~Bose, J.-L. De~Carufel, M.~G. Dobbins, H.~Kim and G.~Viglietta, The shadows of a cycle cannot all be paths, in: \emph{Proceedings of the 27th Canadian Conference on Computational Geometry (CCCG 2015)}, Kingston, pp.~70--75, 2015. Also arXiv:1507.02355 [cs.CG].
+
+\bibitem{DO}
+E.~D. Demaine and J.~O'Rourke, Open problems from CCCG 2007, in: \emph{Proceedings of the 20th Canadian Conference on Computational Geometry (CCCG 2008)}, Montr\'eal, pp.~183--190, 2008.
+
+\bibitem{DKMR}
+M.~G. Dobbins, H.~Kim, L.~Montejano and E.~Rold\'an-Pensado, Shadows of a closed curve, \emph{Int. Math. Res. Not. IMRN} \textbf{2020}, no.~7, 1992--2006. \url{https://doi.org/10.1093/imrn/rny068}
+
+\bibitem{Goucher}
+A.~P. Goucher, Updates and errata, \emph{Complex Projective 4-Space} (blog), 25~September 2022, \url{https://cp4space.hatsya.com/2022/09/25/updates-and-errata/}, accessed 1~December 2026.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381. \url{https://doi.org/10.1145/3372885.3373824}
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE~28}, Lecture Notes in Computer Science, Springer, 2021, pp.~625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}
+
+\bibitem{Nadler}
+S.~B. Nadler, Jr., \emph{Continuum Theory: An Introduction}, Marcel Dekker, New York, 1992. Reissued by CRC Press, 2017, \url{https://doi.org/10.1201/9781315274089}.
+
+\bibitem{CPSAT}
+L.~Perron, F.~Didier and S.~Gay, The CP-SAT-LP solver (invited talk), in: R.~H.~C. Yap (Ed.), \emph{29th International Conference on Principles and Practice of Constraint Programming (CP 2023)}, LIPIcs~280, Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2023, pp.~3:1--3:2. \url{https://doi.org/10.4230/LIPIcs.CP.2023.3}
+
+\bibitem{Tatham}
+S.~Tatham, Some cycles in $\mathbb{Z}^3$ whose projections are acyclic, \url{https://tartarus.org/~simon/z3cycles/}, accessed 1~December 2026.
+
+\bibitem{Tatham3}
+S.~Tatham, Some cycles in $\{0,1,2,3\}^3$ whose projections are acyclic, \url{https://tartarus.org/~simon/z3cycles/three.html}, accessed 1~December 2026.
+
+\bibitem{Whyburn}
+G.~T. Whyburn, \emph{Analytic Topology}, American Mathematical Society Colloquium Publications, vol.~28, American Mathematical Society, New York, 1942.
+
+\end{thebibliography}
+
+\end{document}
