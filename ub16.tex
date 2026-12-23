@@ -1,4 +1,7 @@
-\documentclass[preprint,12pt,numafflabel]{elsarticle}
+% Anonymous version for journal review:  pdflatex -jobname=ub16-anon "\def\anonymous{}\input{ub16}"
+\newif\ifanon
+\ifdefined\anonymous\anontrue\fi
+\documentclass[preprint,12pt,numafflabel,nopreprintline]{elsarticle}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
@@ -28,6 +31,7 @@
 \begin{frontmatter}
 
 \title{Leaves and branch points in the shadows of a cycle}
+\ifanon\else
 \author[bme]{Bal\'azs Pej\'o}
 \ead{pejo@crysys.hu}
 
@@ -45,6 +49,7 @@
 	city={Budapest},
 	country={Hungary}
 }
+\fi
 
 \begin{abstract}
 		A cycle is a simple closed curve in $\R^3$. Its shadows	are its orthogonal projections onto the three coordinate planes. In 2015, Bose, De Carufel, Dobbins, Kim and Viglietta proved that the three shadows of a cycle cannot all be paths. They asked how few branch points the three	shadows can have in total if all three are cycle-free.
@@ -905,9 +910,11 @@ $0$ & $3$ & $3$ & $E_{333}$\\
 \end{table}
 \FloatBarrier
 
+\ifanon\else
 \section*{Funding}
 
 Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+\fi
 
 \section*{Declaration of competing interest}
 The authors declare no competing interests.
@@ -916,7 +923,7 @@ The authors declare no competing interests.
 
 The starting points and direction strings of all six
 examples are given in the paper. The supplementary
-material\textcolor{red}{, also available at \url{https://github.com/pidzso/ub16},}
+material\ifanon\else\textcolor{red}{, also available at \url{https://github.com/pidzso/ub16},}\fi{}
 contains a program that checks \textcolor{red}{these six cycles and
 Table~\ref{tab:steps} and tests the construction of
 Lemma~\ref{lem:add} on examples}, as well as the search code
