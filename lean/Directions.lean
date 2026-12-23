@@ -2,8 +2,9 @@
   "Leaves and branch points in the shadows of a cycle": the linear algebra in the proof of
   Corollary 3.2 (projections along three linearly independent directions).
 
-  Points of R^3 are functions `Fin 3 → ℝ`; coordinate `i` is `u i`. The coordinate projection
-  `π_i` of the paper is modelled by `coordProj i u`, which sets coordinate `i` to zero; its image
+  Points of R^3 are functions `Fin 3 → ℝ`; coordinate `i` is `u i`. The coordinate projections
+  `π_yz`, `π_xz`, `π_xy` of the paper, here `π_i` for `i = 0, 1, 2`, are modelled by
+  `coordProj i u`, which sets coordinate `i` to zero; its image
   is the coordinate plane `{x | x i = 0}`. A plane `H` not parallel to `v` is given as a level set
   `{h | φ h = c}` of a linear functional `φ` with `φ v ≠ 0` (every plane of R^3 is such a level
   set of a nonzero functional, and it is parallel to `v` exactly when `φ v = 0`). The projection

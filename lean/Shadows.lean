@@ -1006,7 +1006,7 @@ theorem eq1_instances :
   decide +kernel
 
 /-- **Section 6.2, count `br`** (every branch point counts once). `N2`, `P234` and `P244` satisfy
-the hypotheses of [BDDKV, Theorem 9]: all three shadow graphs are trees, the `yz`-shadow graph is a
+the hypotheses of Theorem 9 of Bose et al.: all three shadow graphs are trees, the `yz`-shadow graph is a
 path, and the `xz`- and `xy`-shadow graphs have at most one branch point each. -/
 theorem section_6_2_br :
     ((shadowGraph π₁ n2Start n2Dirs).IsTree ∧ (shadowGraph π₂ n2Start n2Dirs).IsTree ∧

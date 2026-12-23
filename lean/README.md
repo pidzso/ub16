@@ -6,7 +6,7 @@ Three independent Lean 4 files, each checked on its own against Mathlib:
 - `LeafFormula.lean`: equation (1) of Section 2 for every finite tree, and its consequences.
 - `Directions.lean`: the linear algebra in the proof of Corollary 3.2.
 
-Statement numbers are those of the compiled paper (`ub16.pdf`). Every file ends with `#print axioms` for its theorems; each theorem depends on at most `propext`, `Classical.choice` and `Quot.sound`. The files contain no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe`. Finite checks use `decide +kernel`: the decision procedure is evaluated by the Lean kernel, not by compiled code.
+Statement numbers are those of the compiled paper (`ub16.pdf`). Every file ends with `#print axioms` for its theorems (in `Shadows.lean`, all but seven auxiliary lemmas used in the proofs of the others); each theorem depends on at most `propext`, `Classical.choice` and `Quot.sound`. The files contain no `sorry`, `admit`, `axiom`, `native_decide` or `unsafe`. Finite checks use `decide +kernel`: the decision procedure is evaluated by the Lean kernel, not by compiled code.
 
 In the Lean sources some identifiers use Unicode: the projections are the Greek letter pi with subscripts 1, 2, 3 (written `pi1`, `pi2`, `pi3` below), and the reals are Mathlib's `Real`. In the notation of the paper pi1, pi2, pi3 give the yz-, xz- and xy-shadow; `shadow1`, `shadow2`, `shadow3` in the theorem names refer to them in this order.
 
@@ -96,10 +96,9 @@ In a Lake project that depends on this Mathlib revision and has its compiled cac
     lake env lean R/ub16/LeafFormula.lean
     lake env lean R/ub16/Directions.lean
 
-Each command exits with status 0 and prints only the `#print axioms` lines. `build.log` records these runs, with wall time and peak memory.
+Each command exits with status 0 and prints only the `#print axioms` lines. `Shadows.lean` takes about 4 minutes and 4.5 GB of memory, the other two about a minute each at most.
 
 ## Files
 
 - `Shadows.lean`, `LeafFormula.lean`, `Directions.lean`: the Lean files.
-- `build.log`: for each file its SHA-256, the command, the exit status, the wall time, the peak memory and the full output.
 - `README.md`: this file.
